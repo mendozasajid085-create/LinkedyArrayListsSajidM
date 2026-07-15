@@ -1,9 +1,14 @@
 public class App {
     public static void main(String[] args) throws Exception {
         System.out.println("=== PRUEBAS DE ESCRITORIO PARA ArrayList ===");
+        probarLista(new ArrayList<>());
         
+        System.out.println("\n\n=== PRUEBAS DE ESCRITORIO PARA LinkedList ===");
+        probarLista(new LinkedList<>());
+    }
+
+    private static void probarLista(Lista<String> lista) {
         // 1. Probar constructores y esVacia
-        Lista<String> lista = new ArrayList<>();
         System.out.println("\n--- Creacion de la lista ---");
         System.out.println("Es vacia? " + lista.esVacia() + " (esperado: true)");
         System.out.println("Numero de elementos: " + lista.numElementos() + " (esperado: 0)");
@@ -73,8 +78,8 @@ public class App {
         System.out.println("Es vacia? " + lista.esVacia() + " (esperado: true)");
         System.out.println("Numero de elementos: " + lista.numElementos() + " (esperado: 0)");
         
-        // 12. Forzar crecimiento del arreglo interno (superando MAX = 5)
-        System.out.println("\n--- Forzar crecimiento (mas de 5 elementos) ---");
+        // 12. Forzar crecimiento de los elementos
+        System.out.println("\n--- Forzar agregacion de multiples elementos ---");
         for (int i = 1; i <= 10; i++) {
             lista.agregarFinal("Item " + i);
         }
